@@ -23,11 +23,11 @@ local config = {
 		config = function()
 			require("nvim-treesitter").install({
 				"javascript", "typescript", "bash", "c", "lua",
-				"html", "json", "python", "typst", "go", "make", "markdown",
+				"html", "json", "python", "typst", "go", "make", "markdown", "cpp"
 			})
 			vim.api.nvim_create_autocmd("FileType", {
 				pattern = { "javascript", "typescript", "bash", "c", "lua",
-				"html", "json", "python", "typst", "go", "make", "markdown" },
+				"html", "json", "python", "typst", "go", "make", "markdown", "cpp" },
 				callback = function()
 					vim.treesitter.start()
 				end,

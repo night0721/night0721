@@ -58,3 +58,16 @@ let g:closetag_regions = {
   \ }
 let g:closetag_shortcut = '>'
 ]])
+
+vim.g.clipboard = {
+  name = 'wcb',
+  copy = {
+    ['+'] = { 'wcb', '-c' },
+    ['*'] = { 'wcb', '-c', '-o' },
+  },
+  paste = {
+    ['+'] = { 'wcb', '-p' },
+    ['*'] = { 'wcb', '-p', '-o' },
+  },
+  cache_enabled = 1,
+}
