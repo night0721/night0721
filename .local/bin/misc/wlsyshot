@@ -7,15 +7,15 @@ url="https://api.e-z.host/files"
 PICTURE_DIR="$HOME/.nky/Photo/"
 fileName=$(echo "/tmp/$(date +'%s_grim.png')")
 
-snipping=$(echo -e "Area\nScreen\nFull" | mew -p "Snipping tool")
-# main program
+snipping=$(echo -e "Area\nScreen\nFull" | wmd -p "Snipping tool")
+
 case $snipping in
     "Full")
         grim $fileName;;
     "Screen")
-        grim -o $(slurp -f %o -or) $fileName;;
+		ngs -s -r -f $fileName;;
     "Area")
-        grim -g "$(slurp)" $fileName;;
+		ngs -s -f $fileName;;
 esac
 
 if [ -z $snipping ]; then
@@ -23,7 +23,7 @@ if [ -z $snipping ]; then
 fi
 
 # function
-mods_la=$(printf "Copy\nEdit\nSave\nUpload" | mew -p "Options:")
+mods_la=$(printf "Copy\nEdit\nSave\nUpload" | wmd -p "Options:")
 if [ -z $mods_la ]; then
 exit 0
 fi
@@ -35,9 +35,8 @@ case $mods_la in
 "Upload")
     image_url=$(curl -X POST -F "file=@"$fileName -H "key: "$auth -v "$url" 2>/dev/null)
     echo $image_url > /tmp/upload.json
-    response_file="/tmp/upload.json"
     cat /tmp/upload.json | jq -r ".imageUrl" | wl-copy
     luft "Image URL copied to clipboard"
     rm $fileName
 esac
-luft "Finish!"
+air -t "Screenshot" -b "Finish!"
