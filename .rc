@@ -90,7 +90,7 @@ findfiles() {
 }
 
 asz() {
-	([ $# -eq 0 ] && apk info -e -s '*' || apk info -s "$@") | while IFS=' ' read -r p _ _; do read -r l m; printf '%s\t%s\n' "$l$m" "$p"; read; done | sort -h
+	([ $# -eq 0 ] && apk info -e -s '*' || apk info -s "$@") | while IFS=' ' read -r p _ _; do read -r l m; printf '%s\t%s\n' "$l$m" "$p"; read -r _; done | sort -h
 }
 
 chtsh() {
@@ -107,10 +107,10 @@ chtsh() {
 	fi
 }
 
-function yt { yt-dlp $1 -f ba --audio-format opus -o "%(title)s.%(ext)s" -x --no-write-description --no-write-comments --audio-quality 0 --parse-metadata ":(?P<meta_synopsis>)" --parse-metadata ":(?P<meta_description>)" --parse-metadata ":(?P<meta_purl>)" --parse-metadata ":(?P<meta_comment>)" --embed-metadata --no-embed-chapters --no-embed-info-json --extractor-args "youtubepot-bgutilscript:script_path=/home/night/bgutil/server/build/generate_once.js" & }
+yt() { yt-dlp $1 -f ba --audio-format opus -o "%(title)s.%(ext)s" -x --no-write-description --no-write-comments --audio-quality 0 --parse-metadata ":(?P<meta_synopsis>)" --parse-metadata ":(?P<meta_description>)" --parse-metadata ":(?P<meta_purl>)" --parse-metadata ":(?P<meta_comment>)" --embed-metadata --no-embed-chapters --no-embed-info-json --extractor-args "youtubepot-bgutilscript:script_path=/home/night/bgutil/server/build/generate_once.js" & }
 
 screenrecord() {
-	wf-recorder -g "$(slurp)" -f "$HOME/.nky/Video/$(date +"%Y%m%d%H%M%S").mp4"
+	wf-recorder -r 60 -g "$(ngs -p)" -f "$HOME/.nky/Video/$(date +"%Y%m%d%H%M%S").mp4"
 	luft "Screen recording ended"
 	pkill wf-recorder
 }
@@ -122,7 +122,7 @@ gl() {
 cpc() {
 	# ssu pacman -Rns $(pacman -Qdttq) # remove orphans
 	apk cache clean
-	ssu rm -rf ~/.npm /usr/share/doc /usr/share/licenses /usr/share/gtk-doc /usr/lib/node_modules/npm/docs /usr/share/icons/Catppuccin-Mocha-Standard-Lavender-Dark/{gnome-shell,gtk-4.0,cinnamon,gtk-2.0,plank,xfwm4} /usr/share/icons/Catppuccin-Mocha-Standard-Lavender-Dark-{xhpdi,hdpi}/xfwm4 /var/lib/systemd/coredump /usr/share/gnupg/*.txt /usr/share/{zsh,fish,emacs,foot,themes} /usr/share/man/{de,fr,sv,ro,ru,pt_BR,zh_CN,it,ja,pl,ko,cs,tr,zh_TW,da,sr,hu,hr,nl,es,pt,jp,id}
+	ssu rm -rf ~/.npm /usr/share/doc /usr/share/licenses /usr/share/gtk-doc /usr/lib/node_modules/npm/docs /var/lib/systemd/coredump /usr/share/gnupg/*.txt /usr/share/zsh /usr/share/fish /usr/share/emacs /usr/share/foot /usr/share/themes /usr/share/man
 	ssu find / -xdev \( -name "*.md" -o -name "LICENSE" \) -type f -delete
 }
 
