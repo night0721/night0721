@@ -1,6 +1,7 @@
 #!/bin/sh
 
-wbg ~/.nky/Photo/Wallpapers/bridge.jpg &
+# wbg ~/.nky/Photo/Wallpapers/bridge.jpg &
+
 # alpine
 # /usr/libexec/pipewire-launcher
 # /usr/libexec/xdg-desktop-portal-wlr &
@@ -18,5 +19,10 @@ sleep 2
 
 # arch
 /usr/lib/xdg-desktop-portal &
+
+wid & # idle locker
+wcb -w & # clipboard history
+(cd ~/.nky/git/rda && exec python -u -m sensors.record > storage/run.log 2>&1) & # duck, only records. dashboard: ./run
+bbb & # quits by itself where tags are not reported (dwl)
 dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
-dns &
+# dns &
