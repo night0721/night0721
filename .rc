@@ -43,8 +43,10 @@ alias ws="webstorm & disown"
 alias rs="rustrover & disown"
 alias pw="apm -L | neo | xargs -r apm"
 alias ml="moonlight & disown"
-alias lc="find . -type f -exec sh -c 'echo \"==> {}\"; cat {} ' \; | wl-copy"
+alias glc="git ls-files -z | xargs -0 tail -vn +1 | wl-copy"
+alias lc="find . -type f -not -path '*/.git/*' -exec tail -vn +1 {} + | wl-copy"
 alias oc="openclaw gateway --auth none"
+alias duck='(cd ~/.nky/git/rda && ./run)'
 
 # Change directory aliases
 alias .='cd ~'

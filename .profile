@@ -55,7 +55,7 @@ if lsmod | grep -wq "pcspkr"; then
 fi
 
 if [[ "$(tty)" == "/dev/tty1" ]]; then
-	dbus-run-session dwl -s startw # run dwl if not
+	dbus-run-session bay -s startw 2> ~/bay.log; echo "exit $?" # run dwl if not
    # dwl -s startw # run dwl if not
 fi
 
@@ -64,3 +64,4 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 export HSA_OVERRIDE_GFX_VERSION=12.0.1
+[[ $- == *i* && -t 0 ]] && 90s
