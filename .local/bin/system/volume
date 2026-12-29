@@ -7,13 +7,13 @@ get_volume() {
 
 # Notify
 notify_user() {
-    luft "Volume: $(get_volume)%"
+    air -t "Volume" -b "$(get_volume)%"
 }
 
 # Notify Mic
 notify_mic_user() {
     strength=$(pactl get-source-volume @DEFAULT_SOURCE@ | awk '{print $5}' | sed 's/%//')
-	luft "Microphone: $strength%"
+	air -t "Microphone" -b "$strength%"
 }
 
 # Execute accordingly
@@ -30,19 +30,19 @@ case "$1" in
 	"--toggle")
         if pactl get-sink-mute @DEFAULT_SINK@ | grep -q "Mute: yes"; then
 		    pactl set-sink-mute @DEFAULT_SINK@ 0
-            luft "Volume ON"
+            air -t "Volume" -b "ON"
 	    else
 		    pactl set-sink-mute @DEFAULT_SINK@ 1
-            luft "Volume OFF"
+            air -t "Volume" -b "OFF"
 	    fi
         ;;
 	"--toggle-mic") 
         if pactl get-source-mute @DEFAULT_SOURCE@ | grep -q "Mute: yes"; then
             pactl set-source-mute @DEFAULT_SOURCE@ 0
-            luft "Microphone ON"
+            air -t "Microphone" -b "ON"
         else
             pactl set-source-mute @DEFAULT_SOURCE@ 1
-            luft "Microphone OFF"
+			air -t "Microphone" -b "OFF"
         fi
         ;;
 	"--mic-inc")
